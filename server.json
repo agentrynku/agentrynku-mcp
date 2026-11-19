@@ -5,6 +5,22 @@
   "description": "Public GPW daily prices, financials, ratios, company search, earnings calendar and WZA dividends.",
   "version": "1.2.3",
   "websiteUrl": "https://agentrynku.pl/docs",
+  "icons": [
+    {
+      "src": "https://agentrynku.pl/icons/icon-512.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "512x512"
+      ]
+    },
+    {
+      "src": "https://agentrynku.pl/icons/icon-192.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "192x192"
+      ]
+    }
+  ],
   "remotes": [
     {
       "type": "streamable-http",
