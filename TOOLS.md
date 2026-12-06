@@ -1,6 +1,6 @@
 # Tools / Narzędzia
 
-106 tools from the server registry on 2026-10-27. Short Polish summaries are shown below. Anonymous discovery returns only these public tools: `get_quarterly_kpis`, `search_gpw_companies`, `get_public_earnings_calendar`, `get_financial_ratios`, `get_public_dividends`, `get_public_price_history`. Additional tools require a key and are filtered by its scopes. Some descriptions and source reports are in Polish. The live catalogue is https://agentrynku.pl/docs/katalog; if this file and the live catalogue differ, the live catalogue is current.
+93 tools available to a regular account, from the server registry on 2026-12-06. Short Polish summaries are shown below. Anonymous discovery returns only these public tools: `get_quarterly_kpis`, `search_gpw_companies`, `get_public_earnings_calendar`, `get_financial_ratios`, `get_public_dividends`, `get_public_price_history`. Additional tools require a key and are filtered by its scopes. Some descriptions and source reports are in Polish. The live catalogue is https://agentrynku.pl/docs/katalog; if this file and the live catalogue differ, the live catalogue is current.
 
 ## Notowania i rynek
 
@@ -11,19 +11,18 @@
 | `get_dividends` | API key | Historia i znane przyszłe dywidendy spółki, z kwotą, datą, źródłem i świeżością. |
 | `get_intraday_candles` | API key | Świece godzinowe z bieżącej i poprzednich sesji. |
 | `get_intraday_quote` | API key | Kwotowanie w trakcie sesji: cena, otwarcie, zakres dnia, zmiana wobec zamknięcia. |
-| `get_market_anomalies` | API key | Ruchy cen odstające od zwykłej zmienności spółki, wyłapane automatycznie. |
+| `get_market_anomalies` | API key | Ruchy cen odstające od zwykłej zmienności spółki, wyłapane automatycznie. Zakres all_covered obejmuje do 150 aktywnych spółek GPW wybranych według średniego dziennego obrotu. |
 | `get_price_series` | API key | Świece OHLC i zmienność zrealizowana - do stop-lossów i wielkości pozycji. |
 | `get_public_price_history` | Public | Dzienna historia cen GPW z bazy, do 500 świec, ze źródłem, datami, skalą cen i jawnym przycięciem. |
-| `get_spot_price` | API key | Bieżąca cena jednej spółki, z informacją, czy pochodzi z zamknięcia, czy z kwotowania w trakcie sesji. |
+| `get_spot_price` | API key | Bieżąca cena jednej spółki, z informacją, czy pochodzi z zamknięcia, czy z kwotowania w trakcie sesji. Także miedź COMEX, srebro i USD/PLN. |
 | `search_gpw_companies` | Public | Wyszukiwanie spółek GPW po nazwie, tickerze, aliasie lub ISIN, bez konta i klucza. |
 | `sector_pulse_pl` | API key | Puls sektorów GPW z datą sesji, pokryciem bieżącej lub ostatniej sesji i informacją o różnicy dat sektorów oraz indeksów. |
-| `whats_moving_now` | API key | Co się dziś rusza na rynku - największe zmiany sesji. |
+| `whats_moving_now` | API key | Co się dziś rusza na rynku - największe zmiany sesji. Skan anomalii obejmuje do 150 spółek wybranych według średniego dziennego obrotu. |
 
 ## Raporty i komunikaty spółek
 
 | Tool | Access | Opis (PL) |
 |---|---|---|
-| `get_analysis_discounts` | API key | Narzędzie wycofane. Użyj get_forecast: opis P/E na tle własnej historii spółki dostępny w PRO, nie prognoza kursu. |
 | `get_analyst_reports` | API key | Raporty analityczne PWPA o spółce z 90 dni: data, dom maklerski, źródło i odnośniki, bez rekomendacji i ceny docelowej. |
 | `get_company_analysis` | API key | Podgląd analizy fundamentalnej spółki. Pełna treść jest dostępna w PRO. |
 | `get_company_dossier` | API key | Źródłowa pamięć decyzyjna: trwałe przewagi, słabości, otwarte ryzyka, potwierdzone wzorce i kontekst biznesowy. |
@@ -37,7 +36,7 @@
 | `get_public_dividends` | Public | Znane uchwały dywidendowe GPW z komunikatów WZA, z kwotą na akcję, walutą, terminami i źródłem. |
 | `get_public_earnings_calendar` | Public | Publiczny kalendarz zapowiedzianych raportów GPW na najbliższe 90 dni, ze źródłem i datą pobrania. |
 | `get_quarterly_kpis` | Public | Wyniki kwartalne spółki: przychód, zysk, bilans i przepływy, wraz z oceną jakości każdego wiersza. |
-| `get_report_event` | API key | Jeden raport kwartalny jako zdarzenie: wyniki, rozliczenia, zmiany i otwarte tezy, z wiekiem i źródłem każdej liczby oraz nazwami i linkami oryginalnych załączników emitenta. |
+| `get_report_event` | API key | Jeden raport kwartalny jako zdarzenie: wyniki, reakcja kursu na publikację, rozliczenia, zmiany i otwarte tezy, z wiekiem i źródłem liczb oraz linkami oryginalnych załączników emitenta. |
 | `get_wza_summary` | API key | Streszczenie walnego zgromadzenia akcjonariuszy. |
 
 ## Oceny i rankingi
@@ -45,16 +44,14 @@
 | Tool | Access | Opis (PL) |
 |---|---|---|
 | `find_dip_candidates` | API key | Spadki kursu zestawione z wewnętrzną oceną, średnią z 200 sesji i zmiennością, bez potwierdzonej przewagi w wyborze momentu zakupu. |
-| `find_opportunities` | API key | Narzędzie wycofane. Alternatywy: get_top_opportunities lub screen_stocks. |
 | `find_overheat_candidates` | API key | Wzrosty kursu zestawione z wewnętrzną oceną, średnią z 200 sesji i zmiennością, bez potwierdzonej przewagi w wyborze momentu sprzedaży. |
-| `get_ranking_performance` | API key | Jak ranking sprawdzał się w przeszłości. |
 | `get_stock_rankings` | API key | Ranking spółek GPW według wybranego kryterium. |
 | `get_sygnal_score` | API key | Ocena Agenta Rynku spółki z GPW: miejsce w rankingu ogólnym (jak na /rankings) albo powód, dla którego spółka jest poza rankingiem. Do tego wymiary z dowodami, w tym płynność pokazywana osobno. |
 | `get_top_opportunities` | API key | Ta sama lista spółek spoza portfela co w kafelku Top okazje na pulpicie. |
 | `rank_revenue_growth` | API key | Ranking wzrostu przychodów. |
 | `rank_thematic` | API key | Ranking spółek w obrębie wybranego motywu inwestycyjnego. |
 | `run_predictive_scan` | API key | Skan spółek pod kątem zbliżających się raportów i przewidywanego zaskoczenia. |
-| `screen_stocks` | API key | Przesiew spółek GPW po kapitalizacji, dynamice EBITDA lub przychodów r/r, zakupach insiderów i wybiciu z maksimum na wolumenie; osobno brak danych i EBITDA nieadekwatna dla banków. |
+| `screen_stocks` | API key | Wyszukiwarka spółek GPW po wskaźnikach. Przy każdym filtrze podaje pokrycie danych: ile spółek oceniono, a ile nie ma danych. Spółki z zawieszonym obrotem są pominięte i wymienione osobno. |
 
 ## Prognozy wyników
 
@@ -72,7 +69,6 @@
 | Tool | Access | Opis (PL) |
 |---|---|---|
 | `analyze_thesis_exposure` | API key | Rozkład portfela na ogniwa łańcucha wartości AI - gdzie masz ekspozycję, a gdzie dziurę. |
-| `compare_portfolio_risk_reward` | API key | Narzędzie wycofane. Użyj get_forecast: opis P/E na tle własnej historii spółki dostępny w PRO, nie prognoza kursu. |
 | `confirm_thesis_review` | API key | Potwierdzenie tezy po raporcie bez zmian, jak „Tak, bez zmian” w aplikacji. |
 | `get_concentration_risk` | API key | Ile portfela stoi na jednej spółce, sektorze i rynku. |
 | `get_my_theses` | API key | Twoje tezy ze spółek z portfela i obserwowanych: stan, warunki, oś czasu i prośba o przegląd po raporcie. |
@@ -108,13 +104,10 @@
 | `create_decision_rule` | API key | Utworzenie reguły decyzyjnej, która ma pilnować warunku za Ciebie. |
 | `delete_decision_rule` | API key | Usunięcie reguły decyzyjnej. |
 | `get_activity_feed` | API key | Ostatnie zdarzenia na Twoim koncie. |
-| `get_alert_delivery_stats` | API key | Statystyki dostarczania alertów: ile poszło, ile się nie udało. |
 | `get_alerts` | API key | Alerty dostarczone temu użytkownikowi: depesze, tezy, reguły i alarmy cen, z filtrami po spółce, rodzaju, klasyfikacji i rynku. |
-| `get_asset_signals` | API key | Szanse i ryzyka wykryte automatycznie dla spółki, każde z podpiętym dowodem w danych. |
 | `get_dividend_settlement_history` | API key | Rozliczenie własnej śledzonej dywidendy: bieżąca wersja i wcześniejsze korekty. |
 | `get_my_alert_performance` | API key | Skuteczność alertów, które dostałeś: ile się sprawdziło. |
 | `get_priced_events` | API key | Lista śledzonych zdarzeń wycenionych. |
-| `get_signal_prediction_performance` | API key | Celność liczbowych przewidywań ruchu ceny: trafienia, kierunek, średni błąd. |
 | `historical_event_hit_rate` | API key | Jak podobne zdarzenia wpływały na cenę w przeszłości. |
 | `list_decision_rule_proposals` | API key | Propozycje reguł decyzyjnych wynikające z Twojego zachowania. |
 | `list_decision_rules` | API key | Lista Twoich reguł decyzyjnych. |
@@ -139,22 +132,15 @@
 | Tool | Access | Opis (PL) |
 |---|---|---|
 | `calculate_early_redemption` | API key | Rachunek opłacalności wcześniejszego wykupu obligacji. |
-| `get_bond_orderbook` | API key | Arkusz zleceń dla obligacji - na razie niedostępny, zwraca informację o odroczeniu. |
 | `get_bond_series` | API key | Wyszukiwanie serii obligacji z Catalyst po emitencie, marży i terminie wykupu. |
 
-## Konto, odprawa i diagnostyka
+## Konto i odprawa
 
 | Tool | Access | Opis (PL) |
 |---|---|---|
-| `claim_feature_request` | API key | Wzięcie zgłoszenia do pracy albo oddanie go do kolejki. |
-| `get_codex_pipeline_stats` | API key | Statystyki potoku ekstrakcji danych ze sprawozdań. |
 | `get_daily_brief` | API key | Odprawa na dziś: co się zmieniło w Twoim portfelu i na watchliście. |
-| `get_outcome_settlement_health` | API key | Stan rozliczania wyników alertów i prognoz. |
-| `get_pipeline_health` | API key | Stan potoków danych: świeżość źródeł, opóźnienia, awarie. |
-| `list_feature_requests` | API key | Lista zgłoszeń i ich stan. |
 | `modify_chat_settings` | API key | Ustawienia powiadomień: próg istotności, kanały, wyciszone klasy alertów. |
 | `modify_profile` | API key | Zmiana profilu inwestora. |
 | `query_companion` | API key | Zapytanie do asystenta Agenta Rynku w języku naturalnym. |
 | `set_agent_prefs` | API key | Ustawienia zachowania agenta. |
 | `submit_feature_request` | API key | Zgłoszenie błędu, pomysłu albo brakujących danych do zespołu Agenta Rynku. |
-
