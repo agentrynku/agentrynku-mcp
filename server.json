@@ -3,7 +3,7 @@
   "name": "pl.agentrynku/gpw",
   "title": "Agent Rynku - Warsaw Stock Exchange (GPW) data for your agent",
   "description": "Public GPW daily prices, financials, ratios, company search, earnings calendar and WZA dividends.",
-  "version": "1.2.3",
+  "version": "1.2.5",
   "websiteUrl": "https://agentrynku.pl/docs",
   "icons": [
     {
@@ -51,7 +51,7 @@
     {
       "registryType": "npm",
       "identifier": "agentrynku-mcp",
-      "version": "1.2.3",
+      "version": "1.2.5",
       "transport": {
         "type": "stdio"
       },

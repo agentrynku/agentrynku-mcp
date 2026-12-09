@@ -16,7 +16,8 @@ for (const mode of ['http', 'stdio']) {
   try {
     await client.connect(transport);
     const tools = (await client.listTools()).tools.map(t => t.name);
-    assert.equal(tools.length, 6);
+    for (const name of ['get_quarterly_kpis', 'search_gpw_companies', 'get_public_earnings_calendar', 'get_financial_ratios', 'get_public_dividends', 'get_public_price_history']) assert.ok(tools.includes(name), name);
+    assert.ok(!tools.includes('modify_holdings'), 'write tools are not listed anonymously');
     const result = await client.callTool({ name: 'get_quarterly_kpis', arguments: { symbol: 'KGHM', quartersBack: 1 } });
     const data = JSON.parse(result.content[0].text);
     assert.equal(data.symbol, 'KGHM'); assert.equal(data.quarters.length, 1); assert.ok(data.coverage);

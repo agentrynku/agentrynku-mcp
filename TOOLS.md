@@ -1,6 +1,6 @@
 # Tools / Narzędzia
 
-93 tools available to a regular account, from the server registry on 2026-12-06. Short Polish summaries are shown below. Anonymous discovery returns only these public tools: `get_quarterly_kpis`, `search_gpw_companies`, `get_public_earnings_calendar`, `get_financial_ratios`, `get_public_dividends`, `get_public_price_history`. Additional tools require a key and are filtered by its scopes. Some descriptions and source reports are in Polish. The live catalogue is https://agentrynku.pl/docs/katalog; if this file and the live catalogue differ, the live catalogue is current.
+93 tools available to a regular account, from the server registry on 2026-12-06. Short Polish summaries are shown below. These six tools are public and need no account: `get_quarterly_kpis`, `search_gpw_companies`, `get_public_earnings_calendar`, `get_financial_ratios`, `get_public_dividends`, `get_public_price_history`. "API key" in the Access column means an API key or OAuth sign-in in Claude or ChatGPT; access is filtered by the granted scopes. Anonymous discovery also lists the read-only account tools; write tools are listed only after authentication. Some descriptions and source reports are in Polish. The live catalogue is https://agentrynku.pl/docs/katalog; if this file and the live catalogue differ, the live catalogue is current.
 
 ## Notowania i rynek
 

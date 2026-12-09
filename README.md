@@ -66,11 +66,11 @@ curl -sS https://agentrynku.pl/api/mcp \
   -d '{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"get_quarterly_kpis","arguments":{"symbol":"KGHM","quartersBack":1}}}'
 ```
 
-Public calls are rate limited and have a response-size limit. HTTP 429 includes `Retry-After`. Coverage is incomplete: an empty calendar does not prove there are no reports, and an empty WZA response does not prove a company pays no dividend. Ratios are based on individual quarterly reports, with scope stated per row; they are not TTM or price-based valuation multiples. Financials cover issuer reports and GPW announcements; portal databases and portal-sourced fields are excluded. Stored daily GPW equity price history is public, excluding indices, ETFs and bonds; intraday and vendor dividend history are not public. Price responses include source, stored-series update time and actual candle dates. Per-candle scale and adjustments are preserved; unknown scale and null currency mean unrecorded metadata. Adjusted history may change after splits or dividends. Coverage can be shorter than the requested window, and truncation is explicit.
+Public data tools have a daily limit of 200 calls per client without a key, 1,000 per user with a key on FREE and 1,500 on PRO, reset at midnight Warsaw time. Public calls are also rate limited and have a response-size limit. HTTP 429 includes `Retry-After`. Coverage is incomplete: an empty calendar does not prove there are no reports, and an empty WZA response does not prove a company pays no dividend. Ratios are based on individual quarterly reports, with scope stated per row; they are not TTM or price-based valuation multiples. Financials cover issuer reports and GPW announcements; portal databases and portal-sourced fields are excluded. Stored daily GPW equity price history is public, excluding indices, ETFs and bonds; intraday and vendor dividend history are not public. Price responses include source, stored-series update time and actual candle dates. Per-candle scale and adjustments are preserved; unknown scale and null currency mean unrecorded metadata. Adjusted history may change after splits or dividends. Coverage can be shorter than the requested window, and truncation is explicit.
 
 ## Additional tools with a key
 
-Portfolio, alerts, forecasts, intraday quotes and other functions require an account and API key from [settings](https://agentrynku.pl/settings). Anonymous `tools/list` returns the six public tools. Keyed discovery returns the tools permitted by that key's scopes. The [live catalog](https://agentrynku.pl/docs/katalog) is generated from the server registry; [TOOLS.md](TOOLS.md) is a snapshot of it.
+Portfolio, alerts, forecasts, intraday quotes and other functions require a free account. In Claude and ChatGPT, add the connector and sign in when it asks (OAuth). In other clients, use an API key from [settings](https://agentrynku.pl/settings). Anonymous `tools/list` shows the six public tools and the read-only account tools, so a client can display the whole catalog. Calling an account tool without credentials returns HTTP 401 with an OAuth challenge. Write tools are listed only after authentication, filtered by the granted scopes. The [live catalog](https://agentrynku.pl/docs/katalog) is generated from the server registry; [TOOLS.md](TOOLS.md) is a snapshot of it.
 
 With a key, an agent can also save, edit and monitor the user's own thesis for a company: `set_thesis` (create, edit or clear), `get_my_theses` (state, state history, pending post-report reviews), `confirm_thesis_review`, and thesis alerts in `get_alerts` with `kind`.
 
@@ -90,7 +90,7 @@ The server does not place orders or connect to a brokerage account. Source repor
 
 Dane GPW dla agenta bez konta i klucza: wyszukiwanie spółek, wyniki kwartalne, marże, publiczny kalendarz raportów, znane uchwały dywidendowe WZA i dzienna historia cen z bazy. Podłącz klienta do `https://agentrynku.pl/api/mcp` bez nagłówka Authorization albo uruchom `npx -y agentrynku-mcp`.
 
-Portfel, alerty, prognozy i notowania intraday wymagają klucza. Klucz może dawać także prawa zapisu. Brak liczby nie oznacza zera, a brak znanego terminu nie oznacza braku raportu lub dywidendy. [Instrukcja i katalog](https://agentrynku.pl/mcp).
+Portfel, alerty, prognozy i notowania intraday wymagają konta: w Claude i ChatGPT logowania przez OAuth, w innych klientach klucza API. Narzędzia danych publicznych mają dzienny limit 200 wywołań bez klucza, 1000 z kluczem w FREE i 1500 w PRO. Klucz może dawać także prawa zapisu. Brak liczby nie oznacza zera, a brak znanego terminu nie oznacza braku raportu lub dywidendy. [Instrukcja i katalog](https://agentrynku.pl/mcp).
 
 ## Verification
 
@@ -109,3 +109,8 @@ The keyed `get_report_event` response includes `zdarzenie.zrodla[].zalaczniki` w
 ### 1.2.2: source page alongside file links
 
 Always include the report's recorded source communication page alongside attachment links. If a direct file does not open, users can download through that page. Copy each attachment URL exactly, including underscores and query parameters. Agent Rynku web and Telegram chat render original file names and URLs from tool results directly. Requests combining analysis with original files retain the analysis and add the source links. This documentation patch leaves the MCP response fields, access rules and transport unchanged.
+
+
+### 1.2.5: sign-in and daily limits
+
+Documentation only. In Claude and ChatGPT the account tools are available after OAuth sign-in; other clients keep using an API key. Anonymous `tools/list` now shows read-only account tools next to the six public tools, and calling them without credentials returns HTTP 401 with an OAuth challenge. Daily limits for public data tools are listed above. The stdio bridge and transport are unchanged.

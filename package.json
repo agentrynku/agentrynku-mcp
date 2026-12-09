@@ -1,6 +1,6 @@
 {
   "name": "agentrynku-mcp",
-  "version": "1.2.4",
+  "version": "1.2.5",
   "description": "Public GPW MCP data: daily prices, quarterly financials, ratios, company search, earnings calendar and WZA dividends. Optional API key for account tools.",
   "mcpName": "pl.agentrynku/gpw",
   "bin": {
