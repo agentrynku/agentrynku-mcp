@@ -1,6 +1,6 @@
 # Tools / Narzędzia
 
-94 tools in the regular-account catalog on 2026-12-20, with short Polish summaries from [the live catalog](https://agentrynku.pl/docs/katalog). Six tools are public. `API key` means an API key or OAuth sign-in, with access filtered by granted scopes. Anonymous discovery can also list account tools, including OAuth-protected writes; listing a tool does not grant permission to run it. `get_quarterly_kpis` uses the daily public allowance anonymously and the MCP unit allowance when authenticated. See [README.md](README.md#limits-and-prepaid) for tariffs and allowances.
+94 tools in the regular-account catalog on 2026-12-20, with short Polish summaries from [the live catalog](https://agentrynku.pl/docs/katalog). Six tools are public. `API key` means an API key or OAuth sign-in. Execution requires the appropriate granted scopes. OAuth discovery can list tools, including writes, before their scopes have been granted. `get_quarterly_kpis` uses the daily public allowance anonymously and the MCP unit allowance when authenticated. See [README.md](README.md#limits-and-prepaid) for tariffs and allowances.
 
 ## Notowania i rynek
 

@@ -84,7 +84,7 @@ Coverage is incomplete. An empty calendar or dividend response indicates no matc
 
 ## Additional tools with a key
 
-Portfolio, alerts, forecasts, intraday quotes and other functions require a free account. In Claude and ChatGPT, add the connector and sign in when it asks (OAuth). In other clients, use an API key from [settings](https://agentrynku.pl/settings/integracje). Anonymous `tools/list` can also show account read and write tools for OAuth discovery. Calling an account tool without credentials returns HTTP 401 with an OAuth challenge. The authenticated catalog and execution are filtered by granted scopes. The [live catalog](https://agentrynku.pl/docs/katalog) is generated from the server registry; [TOOLS.md](TOOLS.md) is a snapshot of it.
+Portfolio, alerts, forecasts, intraday quotes and other functions require a free account. In Claude and ChatGPT, add the connector and sign in when it asks (OAuth). In other clients, use an API key from [settings](https://agentrynku.pl/settings/integracje). OAuth discovery (`tools/list`) can include account read and write tools before their scopes have been granted, including after sign-in. Execution requires the appropriate granted scopes. For HTTP account calls without credentials, the server generally returns HTTP 401 with an OAuth challenge. Legacy ChatGPT connections can receive a sign-in prompt in an HTTP 200 tool result. The stdio bridge without a key rejects account calls locally with JSON-RPC error `-32001`. The [live catalog](https://agentrynku.pl/docs/katalog) is generated from the server registry; [TOOLS.md](TOOLS.md) is a snapshot of it.
 
 With a key, an agent can also save, edit and monitor the user's own thesis for a company: `set_thesis` (create, edit or clear), `get_my_theses` (state, state history, pending post-report reviews), `confirm_thesis_review`, and thesis alerts in `get_alerts` with `kind`.
 
@@ -164,7 +164,7 @@ Always include the report's recorded source communication page alongside attachm
 
 ### 1.2.5: sign-in and daily limits
 
-Documentation only. In Claude and ChatGPT the account tools are available after OAuth sign-in; other clients keep using an API key. Anonymous `tools/list` now shows read-only account tools next to the six public tools, and calling them without credentials returns HTTP 401 with an OAuth challenge. Daily limits for public data tools are listed above. The stdio bridge and transport are unchanged.
+Documentation only. In Claude and ChatGPT the account tools are available after OAuth sign-in; other clients keep using an API key. Documented OAuth sign-in, account tool discovery and daily limits for public data tools. The stdio bridge and transport are unchanged.
 
 ### 1.2.6: MCP unit tariff and prepaid
 
