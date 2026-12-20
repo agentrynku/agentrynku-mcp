@@ -15,9 +15,14 @@ for (const mode of ['http', 'stdio']) {
     : new StdioClientTransport({ command: process.execPath, args: [fileURLToPath(new URL('../bin/agentrynku-mcp.js', import.meta.url))], env: { PATH: process.env.PATH, AGENTRYNKU_MCP_URL: endpoint }, stderr: 'pipe' });
   try {
     await client.connect(transport);
-    const tools = (await client.listTools()).tools.map(t => t.name);
+    const catalog = (await client.listTools()).tools;
+    const tools = catalog.map(t => t.name);
     for (const name of ['get_quarterly_kpis', 'search_gpw_companies', 'get_public_earnings_calendar', 'get_financial_ratios', 'get_public_dividends', 'get_public_price_history']) assert.ok(tools.includes(name), name);
-    assert.ok(!tools.includes('modify_holdings'), 'write tools are not listed anonymously');
+    const writeTool = catalog.find(t => t.name === 'modify_holdings');
+    if (writeTool) {
+      assert.equal(writeTool.annotations?.readOnlyHint, false);
+      assert.ok(writeTool._meta?.securitySchemes?.some(s => s.type === 'oauth2'), 'discovered write requires OAuth');
+    }
     const result = await client.callTool({ name: 'get_quarterly_kpis', arguments: { symbol: 'KGHM', quartersBack: 1 } });
     const data = JSON.parse(result.content[0].text);
     assert.equal(data.symbol, 'KGHM'); assert.equal(data.quarters.length, 1); assert.ok(data.coverage);
@@ -37,5 +42,41 @@ for (const mode of ['http', 'stdio']) {
     proof.clients.push({ mode, server: client.getServerVersion(), tools, data, prices, concurrentQuarterCount: concurrentData.quarters.length, rejection });
   } finally { await client.close(); }
 }
+// Direct stateless HTTP, independent of the legacy SDK and stdio transport.
+const protocolVersion = '2026-07-28';
+async function statelessRpc(method, params = {}, toolName) {
+  const response = await fetch(endpoint, {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      Accept: 'application/json',
+      'MCP-Protocol-Version': protocolVersion,
+      'MCP-Method': method,
+      ...(toolName ? { 'MCP-Name': toolName } : {}),
+    },
+    body: JSON.stringify({ jsonrpc: '2.0', id: 1, method, params: {
+      ...params,
+      _meta: {
+        'io.modelcontextprotocol/protocolVersion': protocolVersion,
+        'io.modelcontextprotocol/clientCapabilities': {},
+      },
+    } }),
+    signal: AbortSignal.timeout(30_000),
+  });
+  return { status: response.status, body: await response.json() };
+}
+const discover = await statelessRpc('server/discover');
+assert.equal(discover.status, 200);
+assert.equal(discover.body.result.resultType, 'complete');
+assert.ok(discover.body.result.supportedVersions.includes(protocolVersion));
+const args = { name: 'get_quarterly_kpis', arguments: { symbol: 'KGHM', quartersBack: 1 } };
+const direct = await statelessRpc('tools/call', args, args.name);
+assert.equal(direct.status, 200);
+assert.equal(direct.body.result.resultType, 'complete');
+assert.equal(JSON.parse(direct.body.result.content[0].text).symbol, 'KGHM');
+const mismatch = await statelessRpc('tools/call', args, 'get_public_price_history');
+assert.equal(mismatch.status, 400);
+assert.equal(mismatch.body.error.code, -32020);
+proof.stateless = { discover: discover.body.result, call: direct.body.result, mismatch };
 if (process.argv[3]) writeFileSync(process.argv[3], JSON.stringify(proof, null, 2) + '\n');
-console.log('HTTP and stdio: public KGHM data read, private writes rejected without a key.');
+console.log('Legacy HTTP and stdio: public KGHM data read, private writes rejected without a key. Stateless HTTP: discovery and public read succeeded, mismatched header rejected.');

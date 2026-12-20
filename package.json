@@ -1,6 +1,6 @@
 {
   "name": "agentrynku-mcp",
-  "version": "1.2.5",
+  "version": "1.2.6",
   "description": "Public GPW MCP data: daily prices, quarterly financials, ratios, company search, earnings calendar and WZA dividends. Optional API key for account tools.",
   "mcpName": "pl.agentrynku/gpw",
   "bin": {
@@ -17,7 +17,7 @@
     "node": ">=20.18.1"
   },
   "dependencies": {
-    "mcp-remote": "0.14.3"
+    "mcp-remote": "0.19.0"
   },
   "keywords": [
     "mcp",
@@ -34,10 +34,10 @@
   "homepage": "https://agentrynku.pl/docs",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/krystiangw/agentrynku-mcp.git"
+    "url": "git+https://github.com/agentrynku/agentrynku-mcp.git"
   },
   "bugs": {
-    "url": "https://github.com/krystiangw/agentrynku-mcp/issues"
+    "url": "https://github.com/agentrynku/agentrynku-mcp/issues"
   },
   "author": "Agent Rynku (https://agentrynku.pl)",
   "license": "MIT",

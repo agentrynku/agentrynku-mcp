@@ -1,20 +1,21 @@
 # Tools / Narzędzia
 
-93 tools available to a regular account, from the server registry on 2026-12-06. Short Polish summaries are shown below. These six tools are public and need no account: `get_quarterly_kpis`, `search_gpw_companies`, `get_public_earnings_calendar`, `get_financial_ratios`, `get_public_dividends`, `get_public_price_history`. "API key" in the Access column means an API key or OAuth sign-in in Claude or ChatGPT; access is filtered by the granted scopes. Anonymous discovery also lists the read-only account tools; write tools are listed only after authentication. Some descriptions and source reports are in Polish. The live catalogue is https://agentrynku.pl/docs/katalog; if this file and the live catalogue differ, the live catalogue is current.
+94 tools in the regular-account catalog on 2026-12-20, with short Polish summaries from [the live catalog](https://agentrynku.pl/docs/katalog). Six tools are public. `API key` means an API key or OAuth sign-in, with access filtered by granted scopes. Anonymous discovery can also list account tools, including OAuth-protected writes; listing a tool does not grant permission to run it. `get_quarterly_kpis` uses the daily public allowance anonymously and the MCP unit allowance when authenticated. See [README.md](README.md#limits-and-prepaid) for tariffs and allowances.
 
 ## Notowania i rynek
 
 | Tool | Access | Opis (PL) |
 |---|---|---|
-| `compare_symbols` | API key | Porównanie kilku spółek obok siebie. W PRO także opis P/E spółek GPW na tle własnej historii, bez prognozy kursu. |
+| `compare_symbols` | API key | Porównanie 2-10 spółek obok siebie. W PRO także opis P/E spółek GPW na tle własnej historii, bez prognozy kursu. |
 | `get_cross_market_peers` | API key | Zagraniczne odpowiedniki są niedostępne w produkcie GPW-only. Narzędzie zwraca pustą listę i wyjaśnienie polityki rynku. |
 | `get_dividends` | API key | Historia i znane przyszłe dywidendy spółki, z kwotą, datą, źródłem i świeżością. |
 | `get_intraday_candles` | API key | Świece godzinowe z bieżącej i poprzednich sesji. |
 | `get_intraday_quote` | API key | Kwotowanie w trakcie sesji: cena, otwarcie, zakres dnia, zmiana wobec zamknięcia. |
 | `get_market_anomalies` | API key | Ruchy cen odstające od zwykłej zmienności spółki, wyłapane automatycznie. Zakres all_covered obejmuje do 150 aktywnych spółek GPW wybranych według średniego dziennego obrotu. |
-| `get_price_series` | API key | Świece OHLC i zmienność zrealizowana - do stop-lossów i wielkości pozycji. |
-| `get_public_price_history` | Public | Dzienna historia cen GPW z bazy, do 500 świec, ze źródłem, datami, skalą cen i jawnym przycięciem. |
-| `get_spot_price` | API key | Bieżąca cena jednej spółki, z informacją, czy pochodzi z zamknięcia, czy z kwotowania w trakcie sesji. Także miedź COMEX, srebro i USD/PLN. |
+| `get_price_series` | API key | Świece dzienne lub śróddzienne OHLC i zmienność zrealizowana do analizy ryzyka, stop-lossów i wielkości pozycji. |
+| `get_public_price_history` | Public | Dzienna historia cen GPW z bazy. days określa okno kalendarzowe (do 3650 dni), limit liczbę ostatnich świec (do 500). Dane zawierają źródło, daty, skalę cen i informację o przycięciu. |
+| `get_spot_price` | API key | Jedna bieżąca cena instrumentu, z informacją, czy pochodzi z zamknięcia, czy z opóźnionego kwotowania w trakcie sesji. Także miedź COMEX, srebro i USD/PLN. |
+| `rank_gpw_session_moves` | API key | Największe wzrosty i spadki akcji GPW i NewConnect od poprzedniego zamknięcia, z progiem procentowym, czasem kursu i pokryciem rynku. |
 | `search_gpw_companies` | Public | Wyszukiwanie spółek GPW po nazwie, tickerze, aliasie lub ISIN, bez konta i klucza. |
 | `sector_pulse_pl` | API key | Puls sektorów GPW z datą sesji, pokryciem bieżącej lub ostatniej sesji i informacją o różnicy dat sektorów oraz indeksów. |
 | `whats_moving_now` | API key | Co się dziś rusza na rynku - największe zmiany sesji. Skan anomalii obejmuje do 150 spółek wybranych według średniego dziennego obrotu. |
@@ -30,12 +31,12 @@
 | `get_conference_summary` | API key | Streszczenie konferencji wynikowej: cytaty zarządu, prognozy i sygnały ostrzegawcze. |
 | `get_earnings_calendar` | API key | Kalendarz zbliżających się raportów okresowych. |
 | `get_earnings_deepdive` | API key | Pogłębione omówienie raportu kwartalnego: co zaskoczyło, co niepokoi, co zapowiedział zarząd. |
-| `get_espi_stream` | API key | Strumień komunikatów ESPI całego rynku albo obserwowanych spółek, z wyszukiwaniem i stronicowaniem. |
+| `get_espi_stream` | API key | Strumień komunikatów ESPI całego rynku (all) albo obserwowanych (watched). Okres: dzis, today, 7d lub 30d. Limit 1-50, dalsze wyniki przez nextOffset. |
 | `get_financial_ratios` | Public | Marże kwartalne i udział kapitału w aktywach, z formułą, okresem raportu i powodami braku wskaźnika. |
 | `get_news_history` | API key | Historia depesz o spółce razem z ich oceną. |
-| `get_public_dividends` | Public | Znane uchwały dywidendowe GPW z komunikatów WZA, z kwotą na akcję, walutą, terminami i źródłem. |
-| `get_public_earnings_calendar` | Public | Publiczny kalendarz zapowiedzianych raportów GPW na najbliższe 90 dni, ze źródłem i datą pobrania. |
-| `get_quarterly_kpis` | Public | Wyniki kwartalne spółki: przychód, zysk, bilans i przepływy, wraz z oceną jakości każdego wiersza. |
+| `get_public_dividends` | Public | Znane uchwały WZA i kwalifikowane decyzje emitentów, w tym zaliczki na dywidendę, z kwotą na składnik, walutą, terminami i źródłem. |
+| `get_public_earnings_calendar` | Public | Kalendarz zapowiedzianych raportów GPW na najbliższe 1-90 dni. Opcjonalne symbols to tablica 1-8 tickerów. Bez symbols cały rynek. Limit 1-100, ze źródłem i datą pobrania. |
+| `get_quarterly_kpis` | Public | Wyniki kwartalne spółki z oceną jakości i źródłami. Dla dostępnych par danych wstępnych i końcowych podaje obie wartości, daty, źródła i informację o ich porównywalności. |
 | `get_report_event` | API key | Jeden raport kwartalny jako zdarzenie: wyniki, reakcja kursu na publikację, rozliczenia, zmiany i otwarte tezy, z wiekiem i źródłem liczb oraz linkami oryginalnych załączników emitenta. |
 | `get_wza_summary` | API key | Streszczenie walnego zgromadzenia akcjonariuszy. |
 

@@ -3,7 +3,7 @@
   "name": "pl.agentrynku/gpw",
   "title": "Agent Rynku - Warsaw Stock Exchange (GPW) data for your agent",
   "description": "Public GPW daily prices, financials, ratios, company search, earnings calendar and WZA dividends.",
-  "version": "1.2.5",
+  "version": "1.2.6",
   "websiteUrl": "https://agentrynku.pl/docs",
   "icons": [
     {
@@ -34,7 +34,7 @@
           "isSecret": true,
           "variables": {
             "api_key": {
-              "description": "Optional API key from https://agentrynku.pl/settings",
+              "description": "Optional API key from https://agentrynku.pl/settings/integracje",
               "isRequired": false,
               "isSecret": true
             }
@@ -44,21 +44,21 @@
     }
   ],
   "repository": {
-    "url": "https://github.com/krystiangw/agentrynku-mcp",
+    "url": "https://github.com/agentrynku/agentrynku-mcp",
     "source": "github"
   },
   "packages": [
     {
       "registryType": "npm",
       "identifier": "agentrynku-mcp",
-      "version": "1.2.5",
+      "version": "1.2.6",
       "transport": {
         "type": "stdio"
       },
       "environmentVariables": [
         {
           "name": "AGENTRYNKU_API_KEY",
-          "description": "Optional API key for additional account tools from https://agentrynku.pl/settings",
+          "description": "Optional API key for additional account tools from https://agentrynku.pl/settings/integracje",
           "isRequired": false,
           "isSecret": true
         }

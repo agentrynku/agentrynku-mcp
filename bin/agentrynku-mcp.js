@@ -10,7 +10,7 @@ const { createInterface } = require("node:readline");
 
 const URL = process.env.AGENTRYNKU_MCP_URL || "https://agentrynku.pl/api/mcp";
 const key = (process.env.AGENTRYNKU_API_KEY || "").trim();
-const DOCS = "https://github.com/krystiangw/agentrynku-mcp";
+const DOCS = "https://github.com/agentrynku/agentrynku-mcp";
 
 function fail(message) {
   process.stderr.write(`agentrynku-mcp: ${message}\nDocs: ${DOCS}\n`);
@@ -26,8 +26,8 @@ if (endpoint.protocol !== "https:" && !(endpoint.protocol === "http:" && ["local
 if (/[\r\n]/.test(key)) fail("the API key contains an invalid line break");
 
 // initialize and tools/list answer without a valid key, so a wrong key would
-// only show up at the first tool call, where a 401 sends mcp-remote into an
-// OAuth flow this server does not offer. Check the key once, up front.
+// only show up at the first tool call, where a 401 can trigger interactive
+// OAuth in mcp-remote. Check the supplied key once, up front.
 async function checkKey() {
   try {
     const res = await fetch(URL, {
@@ -46,7 +46,7 @@ async function checkKey() {
       signal: AbortSignal.timeout(10000),
     });
     if (res.status === 401) {
-      fail("the API key was rejected (invalid or revoked). Generate a new one at https://agentrynku.pl/settings");
+      fail("the API key was rejected (invalid or revoked). Generate a new one at https://agentrynku.pl/settings/integracje");
     }
   } catch {
     // Network trouble: let mcp-remote retry and report it in its own way.
@@ -75,7 +75,7 @@ async function main() {
       (typeof request.method === "string" && request.method.startsWith("notifications/")) || (request.method === "tools/call" && PUBLIC_TOOLS.has(request.params?.name)));
     if (!key && !allowed) {
       if (request?.id !== undefined) process.stdout.write(JSON.stringify({ jsonrpc: "2.0", id: request.id, error: {
-        code: -32001, message: "This function requires an API key. Set AGENTRYNKU_API_KEY from https://agentrynku.pl/settings, then restart the bridge.",
+        code: -32001, message: "This function requires an API key. Set AGENTRYNKU_API_KEY from https://agentrynku.pl/settings/integracje, then restart the bridge.",
       } }) + "\n");
       return;
     }
