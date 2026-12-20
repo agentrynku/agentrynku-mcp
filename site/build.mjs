@@ -137,7 +137,7 @@ ${paramTable(schema)}
 ${code(curlFor(tool.name, example.arguments), 'bash')}
 
 <h2>Przykładowa odpowiedź</h2>
-<p class="note">Pełna odpowiedź serwera z ${formatDate(example.fetchedAt)} dla parametrów podanych wyżej. Mały limit zapytania utrzymuje przykład krótki.${companyUrl ? ` Kartę spółki znajdziesz na <a href="${companyUrl}">agentrynku.pl</a>.` : ''}</p>
+<p class="note">Pełna odpowiedź serwera z ${formatDate(example.fetchedAt)} dla parametrów podanych wyżej. Mały limit zapytania utrzymuje przykład krótki.${example.sourceLabelsRedacted ? ' Etykiety źródeł ujednolicono do aktualnych etykiet publicznych.' : ''}${companyUrl ? ` Kartę spółki znajdziesz na <a href="${companyUrl}">agentrynku.pl</a>.` : ''}</p>
 ${code(JSON.stringify(example.response, null, 2), 'json')}
 
 <h2>Na co uważać</h2>

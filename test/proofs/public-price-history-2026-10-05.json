@@ -1,5 +1,6 @@
 {
   "measuredAt": "2026-10-05T10:07:18.728Z",
+  "note": "Source labels use the current public alias. All measurements, including response size, refer to the original response.",
   "endpoint": "https://agentrynku.pl/api/mcp",
   "webRelease": "v3765",
   "webSha": "321cb286a",
@@ -7,7 +8,7 @@
   "maximumResponse": {
     "candleCount": 500,
     "textBytes": 122166,
-    "source": "eodhd:droplet",
+    "source": "market-data-provider:droplet",
     "lastCandleAt": "2026-10-02T00:00:00.000Z"
   },
   "clients": [
@@ -33,7 +34,7 @@
         "requestedLookbackDays": 3650,
         "limit": 3,
         "currency": null,
-        "source": "eodhd:droplet",
+        "source": "market-data-provider:droplet",
         "seriesUpdatedAt": "2026-10-05T10:06:33.655Z",
         "firstCandleAt": "2026-09-30T00:00:00.000Z",
         "lastCandleAt": "2026-10-02T00:00:00.000Z",
@@ -50,7 +51,7 @@
             "volume": 682593,
             "priceScale": "adjusted",
             "adjustmentFactor": 1,
-            "adjustmentSource": "eodhd:adjusted_close/close"
+            "adjustmentSource": "market-data-provider:adjusted_close/close"
           },
           {
             "ts": "2026-10-01T00:00:00.000Z",
@@ -61,7 +62,7 @@
             "volume": 835173,
             "priceScale": "adjusted",
             "adjustmentFactor": 1,
-            "adjustmentSource": "eodhd:adjusted_close/close"
+            "adjustmentSource": "market-data-provider:adjusted_close/close"
           },
           {
             "ts": "2026-10-02T00:00:00.000Z",
@@ -72,7 +73,7 @@
             "volume": 597070,
             "priceScale": "adjusted",
             "adjustmentFactor": 1,
-            "adjustmentSource": "eodhd:adjusted_close/close"
+            "adjustmentSource": "market-data-provider:adjusted_close/close"
           }
         ],
         "emptyReason": null,
@@ -105,7 +106,7 @@
         "requestedLookbackDays": 3650,
         "limit": 3,
         "currency": null,
-        "source": "eodhd:droplet",
+        "source": "market-data-provider:droplet",
         "seriesUpdatedAt": "2026-10-05T10:06:33.655Z",
         "firstCandleAt": "2026-09-30T00:00:00.000Z",
         "lastCandleAt": "2026-10-02T00:00:00.000Z",
@@ -122,7 +123,7 @@
             "volume": 682593,
             "priceScale": "adjusted",
             "adjustmentFactor": 1,
-            "adjustmentSource": "eodhd:adjusted_close/close"
+            "adjustmentSource": "market-data-provider:adjusted_close/close"
           },
           {
             "ts": "2026-10-01T00:00:00.000Z",
@@ -133,7 +134,7 @@
             "volume": 835173,
             "priceScale": "adjusted",
             "adjustmentFactor": 1,
-            "adjustmentSource": "eodhd:adjusted_close/close"
+            "adjustmentSource": "market-data-provider:adjusted_close/close"
           },
           {
             "ts": "2026-10-02T00:00:00.000Z",
@@ -144,7 +145,7 @@
             "volume": 597070,
             "priceScale": "adjusted",
             "adjustmentFactor": 1,
-            "adjustmentSource": "eodhd:adjusted_close/close"
+            "adjustmentSource": "market-data-provider:adjusted_close/close"
           }
         ],
         "emptyReason": null,

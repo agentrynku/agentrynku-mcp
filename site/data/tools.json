@@ -53,7 +53,7 @@
   },
   {
     "name": "get_public_dividends",
-    "description": "Known GPW dividend resolutions from issuer WZA announcements only, with amount per share, currency, status, dates and source URLs. Limited coverage: excludes vendor EODHD history and predictions. An empty result does not mean the company pays no dividend. Latest resolution generation is retained, including cancellations.",
+    "description": "Use this when the user asks whether a company listed on the Warsaw Stock Exchange (GPW, Poland) pays a dividend, how much per share, or on which dates (\"dywidenda\", \"dzień dywidendy\"). Returns dividend resolutions of shareholder meetings (WZA) and qualified issuer decisions, including interim dividends, with amount per component, fiscal year, record and payment dates and source. Not a forecast. Data notes: an approved resolution or a passed date does not prove payment; the annual total is context only; the latest complete generation includes cancellations; `asOf` is the refresh time and `sourcePublishedAt` can be null; coverage is limited and an empty result does not prove there is no dividend.",
     "inputSchema": {
       "type": "object",
       "properties": {
