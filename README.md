@@ -103,7 +103,7 @@ Public calls have a separate daily allowance, reset at midnight in Europe/Warsaw
 | Access | Public calls/day | MCP account units |
 |---|---:|---:|
 | Anonymous | 200 | No account allowance |
-| FREE | 1,000 | 100/month |
+| FREE | 1,000 | 30/day, up to 300/month |
 | PRO trial | 1,000 | 300/day |
 | Paid PRO | 1,500 | 10,000/month |
 
@@ -114,22 +114,26 @@ Five public tools remain in the daily public allowance when authenticated. `get_
 | Tool or scope | Units |
 |---|---:|
 | Standard account tool | 1 |
-| `get_earnings_deepdive`, `get_intraday_quote`, `compare_symbols`, `get_drivers` | 1 per unique valid symbol (minimum 1) |
+| `get_intraday_quote` | 1 per call, up to 10 symbols |
+| `get_mcp_usage` | 0 |
+| `get_earnings_deepdive`, `compare_symbols`, `get_drivers` | 1 per unique valid symbol (minimum 1) |
 | `rank_gpw_session_moves`, `get_stock_rankings`, `screen_stocks`, `rank_revenue_growth`, `whats_moving_now` | 10 |
 | `sector_pulse_pl` with `universe=all_covered`, omitted or invalid `universe` | 10 |
 | `get_market_anomalies` with `symbolsScope=all_covered` | 10 |
 | `find_dip_candidates`, `find_overheat_candidates` with `scope=universe` | 10 |
 | `query_companion` | 1 MCP unit from the plan allowance plus 1 AI message |
 
+Call `get_mcp_usage` to see the remaining plan units, prepaid balance and daily public-tool limit. It is free and works when the allowance is exhausted.
+
 Multi-company request caps are 20 symbols for `get_earnings_deepdive` and `get_drivers`, 10 for `get_intraday_quote` and `compare_symbols`. External clients can read up to 30 days of ESPI announcements, 90 days of news and 30 days of historical rankings. The response identifies an older range that was trimmed.
 
 ### Prepaid MCP units
 
-Top up in [account usage](https://agentrynku.pl/usage) without changing your subscription. The price is PLN 1 for 250 units, with a minimum top-up of PLN 9 for 2,250 units (PLN 20 buys 5,000 units). Payment is by BLIK, with no automatic renewals. Balance does not expire. With an active positive balance, prepaid provides PRO access to MCP data tools within your granted scopes. It covers external MCP data tools only, excludes `query_companion` and does not upgrade the web app. Paid PRO uses its monthly plan allowance first and prepaid if the allowance cannot cover the request. The PRO trial uses its 300-unit daily plan allowance first, then prepaid if the daily allowance cannot cover the request. FREE accounts with an active positive prepaid balance use that balance first for billable data calls. A single request must fit entirely within one of the eligible allowances or the wallet balance. Public data tools still use their separate daily limits.
+Top up in [account usage](https://agentrynku.pl/usage) without changing your subscription. The price is PLN 1 for 250 units, with a minimum top-up of PLN 9 for 2,250 units (PLN 20 buys 5,000 units). Payment is by BLIK, with no automatic renewals. Balance does not expire. With an active positive balance, prepaid provides PRO access to MCP data tools within your granted scopes. It covers external MCP data tools only, excludes `query_companion` and does not upgrade the web app. Paid PRO uses its monthly plan allowance first and prepaid if the allowance cannot cover the request. The PRO trial uses its 300-unit daily plan allowance first, then prepaid if the daily allowance cannot cover the request. FREE accounts use their daily and monthly plan allowance first, then prepaid if a request does not fit in it. A single request must fit entirely within one of the eligible allowances or the wallet balance. Public data tools still use their separate daily limits.
 
 ### When an allowance runs out
 
-In the legacy JSON-RPC error format, limit refusals have code `-32000` and details such as `category`, `used`, `limit`, `resetAt`, and `upgradeUrl` where applicable. A prepaid refusal has category `mcp_prepaid`, `requested` and `remaining`. When only the wallet is involved, `resetAt` is `null`; when the PRO allowance is also exhausted it may give the plan renewal date. If `retryable: false` is present, wait for the allowance to renew or increase, or for a blocked wallet to be unlocked. `resumeUrl` directs the user to manage access. If `maxSymbols` is returned, a changed request with no more than that many symbols may fit the available allowance. In stateless HTTP, a public tool refusal can also appear as `result.isError` with explanatory text. For HTTP 429, respect `Retry-After`.
+In the legacy JSON-RPC error format, limit refusals have code `-32000` and details such as `category`, `used`, `limit`, `resetAt`, and `upgradeUrl` where applicable. A prepaid refusal has category `mcp_prepaid`, `requested` and `remaining`. `resetAt` gives the renewal time of the plan allowance. If `retryable: false` is present, wait for the allowance to renew or increase, or for a blocked wallet to be unlocked. `resumeUrl` directs the user to manage access. If `maxSymbols` is returned, a changed request with no more than that many symbols may fit the available allowance. In stateless HTTP, a public tool refusal can also appear as `result.isError` with explanatory text. For HTTP 429, respect `Retry-After`.
 
 See [pricing](https://agentrynku.pl/cennik) and [account usage](https://agentrynku.pl/usage) for current limits and balance.
 
@@ -139,9 +143,9 @@ The server does not place orders or connect to a brokerage account. Source repor
 
 Dane GPW dla agenta bez konta i klucza: wyszukiwanie spółek, wyniki kwartalne, marże, publiczny kalendarz raportów, znane uchwały dywidendowe WZA i dzienna historia cen z bazy. Podłącz klienta do `https://agentrynku.pl/api/mcp` bez nagłówka Authorization albo uruchom `npx -y agentrynku-mcp`.
 
-Portfel, alerty, prognozy i notowania intraday wymagają konta: w Claude i ChatGPT logowania przez OAuth, w innych klientach klucza API. Dzienny limit publiczny wynosi 200 wywołań bez konta, 1000 w FREE i trialu PRO oraz 1500 w płatnym PRO i przy aktywnym portfelu prepaid z dodatnim saldem. `get_quarterly_kpis` z kluczem zużywa jednostki MCP i zwraca szersze dane. Pula konta to 100 jednostek miesięcznie w FREE, 300 dziennie w trialu PRO i 10 000 miesięcznie w PRO. Zwykłe narzędzia kosztują 1 jednostkę, narzędzia wielu spółek po 1 za unikalny symbol, a szerokie skany 10 jednostek zgodnie z tabelą taryfy.
+Portfel, alerty, prognozy i notowania intraday wymagają konta: w Claude i ChatGPT logowania przez OAuth, w innych klientach klucza API. Dzienny limit publiczny wynosi 200 wywołań bez konta, 1000 w FREE i trialu PRO oraz 1500 w płatnym PRO i przy aktywnym portfelu prepaid z dodatnim saldem. `get_quarterly_kpis` z kluczem zużywa jednostki MCP i zwraca szersze dane. Pula konta to 30 jednostek dziennie, do 300 miesięcznie, w FREE, 300 dziennie w trialu PRO i 10 000 miesięcznie w PRO. Zwykłe narzędzia kosztują 1 jednostkę, `get_intraday_quote` 1 za całe wywołanie (do 10 spółek), narzędzia wielu spółek po 1 za unikalny symbol, a szerokie skany 10 jednostek zgodnie z tabelą taryfy. Ile zostało, sprawdzisz bezpłatnie narzędziem `get_mcp_usage`.
 
-Prepaid: 250 jednostek za złotówkę, minimum 9 zł (2250 jednostek), 20 zł za 5000 jednostek. Saldo nie wygasa, daje dostęp do danych MCP PRO w zakresie posiadanych uprawnień, bez zmiany planu portalu. `query_companion` zużywa jedną jednostkę z puli planu oraz jedną wiadomość AI i jest poza prepaid. PRO i trial PRO zużywają najpierw odpowiednio miesięczną i dzienną pulę planu, a prepaid, gdy pula nie wystarcza na całe żądanie. FREE z aktywnym dodatnim saldem najpierw korzysta z prepaid. Koszt jednego żądania musi zmieścić się w całości w jednej dostępnej puli lub saldzie portfela. `retryable: false` oznacza oczekiwanie na odnowienie lub zwiększenie puli albo odblokowanie portfela. `resumeUrl` prowadzi do zarządzania dostępem, a `maxSymbols` wskazuje dopuszczalny rozmiar zmniejszonego żądania. Klient stdio z kluczem może zużyć jedną jednostkę przy starcie na sprawdzenie WIG20. [Instrukcja](https://agentrynku.pl/mcp), [zużycie i doładowanie](https://agentrynku.pl/usage).
+Prepaid: 250 jednostek za złotówkę, minimum 9 zł (2250 jednostek), 20 zł za 5000 jednostek. Saldo nie wygasa, daje dostęp do danych MCP PRO w zakresie posiadanych uprawnień, bez zmiany planu portalu. `query_companion` zużywa jedną jednostkę z puli planu oraz jedną wiadomość AI i jest poza prepaid. PRO i trial PRO zużywają najpierw odpowiednio miesięczną i dzienną pulę planu, a prepaid, gdy pula nie wystarcza na całe żądanie. FREE zużywa najpierw pulę planu (dzienną i miesięczną), a prepaid, gdy żądanie się w niej nie mieści. Koszt jednego żądania musi zmieścić się w całości w jednej dostępnej puli lub saldzie portfela. `retryable: false` oznacza oczekiwanie na odnowienie lub zwiększenie puli albo odblokowanie portfela. `resumeUrl` prowadzi do zarządzania dostępem, a `maxSymbols` wskazuje dopuszczalny rozmiar zmniejszonego żądania. Klient stdio z kluczem może zużyć jedną jednostkę przy starcie na sprawdzenie WIG20. [Instrukcja](https://agentrynku.pl/mcp), [zużycie i doładowanie](https://agentrynku.pl/usage).
 
 ## Verification
 
